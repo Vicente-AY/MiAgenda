@@ -14,6 +14,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
@@ -33,6 +34,7 @@ import com.example.miagenda.model.Contacto
 class MainActivity : AppCompatActivity() {
 
     private lateinit var adapter: ContactoAdapter
+    private val totalContactosState = mutableStateOf(0)
 
     private val launcherForumlario = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
         resultado ->
@@ -85,6 +87,18 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         Log.d("MiAgenda", "MainActivity: onCreate")
+
+        val composeHeader = findViewById<ComposeView>(R.id.composeHeader);
+
+        composeHeader.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed);
+
+        composeHeader.setContent {
+            MiAgendaTheme{
+                CabeceraAgenda(
+                    totalContactosState.value
+                );
+            }
+        }
 
         val recycler = findViewById<RecyclerView>(R.id.recyclerContacts);
         recycler.layoutManager = LinearLayoutManager(this);
@@ -200,6 +214,8 @@ class MainActivity : AppCompatActivity() {
             progressBar.visibility = View.GONE;
             val total = lista.size
             findViewById<TextView>(R.id.contacts_count).text = total.toString()
+            totalContactosState.value = total;
+
         },
             {mensaje ->
                 progressBar.visibility = View.GONE;
@@ -370,19 +386,6 @@ class MainActivity : AppCompatActivity() {
         super.onResume(); Log.d("MiAgenda", "MainActivity: onResume")
         refrescarLista();
         actualizarContador();
-
-        val composeHeader = findViewById<ComposeView>(R.id.composeHeader);
-
-        composeHeader.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed);
-
-        composeHeader.setContent {
-            MiAgendaTheme{
-                CabeceraAgenda(
-                    obtenerTodos()
-                );
-            }
-        }
-
     }
     override fun onPause() { super.onPause(); Log.d("MiAgenda", "MainActivity: onPause") }
     override fun onStop() { super.onStop(); Log.d("MiAgenda", "MainActivity: onStop") }
