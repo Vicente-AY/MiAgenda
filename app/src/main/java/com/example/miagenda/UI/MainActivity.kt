@@ -14,6 +14,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -22,6 +24,9 @@ import androidx.core.net.toUri
 import androidx.core.content.edit
 import androidx.core.widget.doOnTextChanged
 import com.example.miagenda.R
+import com.example.miagenda.UI.theme.CabeceraAgenda
+import com.example.miagenda.UI.theme.CabeceraAgendaPreview
+import com.example.miagenda.UI.theme.MiAgendaTheme
 import com.example.miagenda.data.RepositoryProvider
 import com.example.miagenda.model.Contacto
 
@@ -71,6 +76,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -140,6 +146,24 @@ class MainActivity : AppCompatActivity() {
         }
 
         mostrarUltimoContacto();
+
+    }
+
+    private fun obtenerTodos(): Int {
+
+        var totalContactos: Int = 0;
+
+        RepositoryProvider.get(this).obtenerTodos(
+            onOk = { lista ->
+                totalContactos = lista.size;
+            },
+            onError = { error ->
+                Toast.makeText(this, error, Toast.LENGTH_LONG).show();
+                totalContactos = 0;
+            }
+        )
+
+        return totalContactos;
 
     }
 
@@ -346,6 +370,19 @@ class MainActivity : AppCompatActivity() {
         super.onResume(); Log.d("MiAgenda", "MainActivity: onResume")
         refrescarLista();
         actualizarContador();
+
+        val composeHeader = findViewById<ComposeView>(R.id.composeHeader);
+
+        composeHeader.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed);
+
+        composeHeader.setContent {
+            MiAgendaTheme{
+                CabeceraAgenda(
+                    obtenerTodos()
+                );
+            }
+        }
+
     }
     override fun onPause() { super.onPause(); Log.d("MiAgenda", "MainActivity: onPause") }
     override fun onStop() { super.onStop(); Log.d("MiAgenda", "MainActivity: onStop") }
