@@ -22,7 +22,7 @@ private val LightColors = lightColorScheme(
 );
 
 private val DarkColors = darkColorScheme(
-    primary = Color(0xFF00F0FF),
+    primary = Color(0xFF560591),
     onPrimary = Color.Black,
 
     background = Color.Black,
@@ -42,7 +42,7 @@ fun CabeceraAgenda(total: Int, modifier: Modifier = Modifier){
     Text(
         text = "Tienes $total contactos",
         style = MaterialTheme.typography.titleMedium,
-        modifier = Modifier.padding(16.dp)
+        modifier = modifier.padding(16.dp)
 
     );
 
