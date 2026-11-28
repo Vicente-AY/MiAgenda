@@ -24,11 +24,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.example.miagenda.UI.theme.MiAgendaTheme
 import com.example.miagenda.model.Contacto
+import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.combinedClickable
 
 @Composable
-fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, modifier: Modifier = Modifier) {
+fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, onLongClick: (Contacto) -> Unit, modifier: Modifier = Modifier) {
 
-    Row(modifier.fillMaxWidth().heightIn(min = 48.dp).clickable { onClick(contacto) }.padding(16.dp)) {
+    Row(modifier
+        .fillMaxWidth()
+        .heightIn(min = 48.dp)
+        .combinedClickable(
+            onClick = { onClick(contacto) },
+            onLongClick = { onLongClick(contacto) }
+        ).padding(16.dp)) {
 
         Box(modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
 
@@ -71,7 +79,7 @@ fun ContactoItemPreview(){
     );
 
     MiAgendaTheme {
-        ContactoItem(contacto, {})
+        ContactoItem(contacto, {}, {})
     }
 
 }
@@ -86,7 +94,7 @@ fun ContactoLargoItemPreview(){
     );
 
     MiAgendaTheme {
-        ContactoItem(contacto, {})
+        ContactoItem(contacto, {}, {})
     }
 
 }

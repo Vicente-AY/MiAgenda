@@ -16,14 +16,14 @@ import com.example.miagenda.model.Contacto
 import androidx.compose.material3.MaterialTheme
 
 @Composable
-fun ContactosRoute(contactos: List<Contacto>, isLoading: Boolean, onContactoClick: (Contacto) -> Unit, modifier: Modifier = Modifier){
+fun ContactosRoute(contactos: List<Contacto>, isLoading: Boolean, onContactoClick: (Contacto) -> Unit, onContactoLongClick: (Contacto) -> Unit, modifier: Modifier = Modifier){
 
-    ContactosScreen(contactos, isLoading, onContactoClick, modifier);
+    ContactosScreen(contactos, isLoading, onContactoClick, onContactoLongClick, modifier);
 
 }
 
 @Composable
-fun ContactosScreen(contactos: List<Contacto>, isLoading: Boolean, onContactoClick: (Contacto) -> Unit, modifier: Modifier = Modifier){
+fun ContactosScreen(contactos: List<Contacto>, isLoading: Boolean, onContactoClick: (Contacto) -> Unit, onContactoLongClick: (Contacto) -> Unit ,modifier: Modifier = Modifier){
 
     Box(modifier = modifier.fillMaxSize()){
         when{
@@ -45,7 +45,7 @@ fun ContactosScreen(contactos: List<Contacto>, isLoading: Boolean, onContactoCli
                 LazyColumn(modifier = modifier.fillMaxSize()){
 
                     items(items = contactos, key = {it.id}){
-                        contacto -> ContactoItem(contacto = contacto, onClick = onContactoClick)
+                        contacto -> ContactoItem(contacto = contacto, onClick = onContactoClick, onLongClick = onContactoLongClick)
                     }
                 }
 
@@ -77,7 +77,7 @@ fun ContactosScreenPreview(){
     )
 
     MiAgendaTheme{
-        ContactosScreen(lista, false, onContactoClick = {})
+        ContactosScreen(lista, false, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }
@@ -102,7 +102,7 @@ fun ContactosScreenBlackPreview(){
     )
 
     MiAgendaTheme{
-        ContactosScreen(lista, false, onContactoClick = {})
+        ContactosScreen(lista, false, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }
@@ -116,7 +116,7 @@ fun ContactosLoadingPreview(){
     )
 
     MiAgendaTheme{
-        ContactosScreen(lista, true, onContactoClick = {})
+        ContactosScreen(lista, true, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }
@@ -130,7 +130,7 @@ fun ContactosLoadingBlackPreview(){
     )
 
     MiAgendaTheme{
-        ContactosScreen(lista, true, onContactoClick = {})
+        ContactosScreen(lista, true, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }
@@ -142,7 +142,7 @@ fun SinContactosPreview(){
     val lista = mutableListOf<Contacto>();
 
     MiAgendaTheme{
-        ContactosScreen(lista, false, onContactoClick = {})
+        ContactosScreen(lista, false, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }
@@ -154,7 +154,7 @@ fun SinContactosBlackPreview(){
     val lista = mutableListOf<Contacto>();
 
     MiAgendaTheme{
-        ContactosScreen(lista, false, onContactoClick = {})
+        ContactosScreen(lista, false, onContactoClick = {}, onContactoLongClick = {})
     }
 
 }

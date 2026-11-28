@@ -16,14 +16,42 @@ private val LightColors = lightColorScheme(
     primary = Color(0xFF00F0FF),
     onPrimary = Color.Black,
 
+    secondary = Color(0xFF0066FF),
+    onSecondary = Color.White,
+
+    tertiary = Color(0xFFFF0000),
+    onTertiary = Color.White,
+
+    error = Color(0xFF00BD00),
+    onError = Color.White,
+
+    surface = Color(0xFFFFA54C),
+    onSurface = Color.White,
+
+
+
     background = Color.White,
     onBackground = Color.Black
+
+
 
 );
 
 private val DarkColors = darkColorScheme(
     primary = Color(0xFF560591),
     onPrimary = Color.Black,
+
+    secondary = Color(0xFF0052CC),
+    onSecondary = Color.Black,
+
+    tertiary = Color(0xFFCC3333),
+    onTertiary = Color.Black,
+
+    error = Color(0xFF008F00),
+    onError = Color.Black,
+
+    surface = Color(0xFFB87333),
+    onSurface = Color.Black,
 
     background = Color.Black,
     onBackground = Color.White

@@ -109,6 +109,10 @@ class MainActivity : AppCompatActivity() {
                     isLoading = isLoadingState.value,
                     onContactoClick = { contacto ->
                         realizarLlamada(contacto)
+
+                    },
+                    onContactoLongClick = { contacto ->
+                        mostarMenuContextual(contacto)
                     }
                 );
             }

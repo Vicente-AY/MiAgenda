@@ -98,7 +98,7 @@
 
     <string name="notes_example">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</string>
     <string name="is_favourite">Es contacto favorito</string>"
-    <string name="not_favourite">Es contacto no es favorito</string>"
+    <string name="not_favourite">El contacto no es favorito</string>"
 
     <!-- Botones -->
     <string name="call">Llamar</string>
@@ -129,4 +129,7 @@
     <string name="family">Familia: </string>
     <string name="total">Total contactos: </string>
 
+
+    <!--DetalleContactoScreen-->
+    <string name="no_notes">Sin notas</string>
 </resources>
