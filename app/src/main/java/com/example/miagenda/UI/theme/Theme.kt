@@ -40,9 +40,10 @@ fun MiAgendaTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composab
 fun CabeceraAgenda(total: Int, modifier: Modifier = Modifier){
 
     Text(
-        text = "Tienes $total contactos",
+        text = "Total contactos: $total",
         style = MaterialTheme.typography.titleMedium,
-        modifier = modifier.padding(16.dp)
+        //no pongo nada para que cuadre dentro de Main Activity
+        modifier = modifier.padding()
 
     );
 
