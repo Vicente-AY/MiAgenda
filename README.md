@@ -7,7 +7,7 @@
 
 ### Detalle contacto.
 ![Detalle contacto xml](capturas/ContactoDetalleActivity.png)
-![Detalle contacto Compose](capturas/ContactoDetalleCompose.png)
+![Detalle contacto Compose](capturas/ContactoDetalleActivityCompose.png)
 
 ## Decisiones de diseño de esta practica.
 * Uso de mutableStateOF para refrescar la cabecera sin necesidad de re-crear vistas o duplicar codigo 
