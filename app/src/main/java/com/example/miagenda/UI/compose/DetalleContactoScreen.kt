@@ -25,6 +25,8 @@ import com.example.miagenda.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.ui.tooling.preview.Preview
@@ -82,7 +84,9 @@ fun DetalleContactoScreen(contacto: Contacto, onLlamarClick: (String) -> Unit, o
             Button(
                 onClick = { onLlamarClick(contacto.phone)},
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error),
-                modifier = Modifier.size(width = 100.dp, height = 50.dp)
+                modifier = modifier
+                    .widthIn(min = 100.dp)
+                    .heightIn(min = 50.dp)
             ){
                 Text(
                     text = stringResource(R.string.call),
@@ -94,7 +98,9 @@ fun DetalleContactoScreen(contacto: Contacto, onLlamarClick: (String) -> Unit, o
                 onClick = {onEmailClick(contacto.email ?: "")},
                 enabled = !contacto.email.isNullOrEmpty(),
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                modifier = Modifier.size(width = 100.dp, height = 50.dp)
+                modifier = modifier
+                    .widthIn(min = 100.dp)
+                    .heightIn(min = 50.dp)
             ){
                 Text(
                     text = stringResource(R.string.btn_email),
@@ -113,7 +119,9 @@ fun DetalleContactoScreen(contacto: Contacto, onLlamarClick: (String) -> Unit, o
             Button(
                 onClick = onEditarClick,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surface),
-                modifier = Modifier.size(width = 100.dp, height = 50.dp)
+                modifier = modifier
+                    .widthIn(min = 100.dp)
+                    .heightIn(min = 50.dp)
             ){
                 Text(
                     text = stringResource(R.string.edit),
@@ -123,7 +131,9 @@ fun DetalleContactoScreen(contacto: Contacto, onLlamarClick: (String) -> Unit, o
             Button(
                 onClick = onEliminarClick,
                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.tertiary),
-                modifier = Modifier.size(width = 100.dp, height = 50.dp)
+                modifier = modifier
+                    .widthIn(min = 100.dp)
+                    .heightIn(min = 50.dp)
             ){
                 Text(
                     text = stringResource(R.string.remove),
@@ -137,7 +147,9 @@ fun DetalleContactoScreen(contacto: Contacto, onLlamarClick: (String) -> Unit, o
 
         Button(
             onClick = onVolverClick,
-            modifier = Modifier.size(width = 100.dp, height = 50.dp)
+            modifier = modifier
+                .widthIn(min = 100.dp)
+                .heightIn(min = 50.dp)
         ){
             Text(
                 text = stringResource(R.string.back),

@@ -10,6 +10,8 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 
 private val LightColors = lightColorScheme(
@@ -70,8 +72,9 @@ fun CabeceraAgenda(total: Int, modifier: Modifier = Modifier){
     Text(
         text = "Total contactos: $total",
         style = MaterialTheme.typography.titleMedium,
-        //no pongo nada para que cuadre dentro de Main Activity
-        modifier = modifier.padding()
+        //no pongo nada en padding para que cuadre dentro de Main Activity
+        modifier = modifier.padding().semantics {heading()},
+        color = MaterialTheme.colorScheme.onBackground
 
     );
 

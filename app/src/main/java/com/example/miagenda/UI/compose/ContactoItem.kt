@@ -26,6 +26,8 @@ import com.example.miagenda.UI.theme.MiAgendaTheme
 import com.example.miagenda.model.Contacto
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 
 @Composable
 fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, onLongClick: (Contacto) -> Unit, modifier: Modifier = Modifier) {
@@ -36,9 +38,17 @@ fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, onLongClick: (
         .combinedClickable(
             onClick = { onClick(contacto) },
             onLongClick = { onLongClick(contacto) }
-        ).padding(16.dp)) {
+        )
+        .semantics(mergeDescendants = true) {}
+        .padding(16.dp)) {
 
-        Box(modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary), contentAlignment = Alignment.Center) {
+        Box(
+            modifier
+                .size(40.dp)
+                .clip(CircleShape)
+                .background(MaterialTheme.colorScheme.primary)
+                .clearAndSetSemantics {},
+            contentAlignment = Alignment.Center){
 
             Text(
                 text = contacto.name.first().toString(),
@@ -55,7 +65,7 @@ fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, onLongClick: (
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                color = MaterialTheme.colorScheme.onBackground
+                color = MaterialTheme.colorScheme.onBackground,
             );
 
             Text(
