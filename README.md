@@ -2,12 +2,12 @@
 
 ## Capturas de pantalla.
 ### Lista de contactos de Main Activity.
-![Lista de contactos xml](capturas/MainActivity.png)
-![Lista de contactos Compose](capturas/MainActivityCompose.png)
+<img src="capturas/MainActivity.png" alt="Lista de contactos xml" width="240" />
+<img src="capturas/MainActivityCompose.png" alt="Lista de contactos Compose" width="240" />
 
 ### Detalle contacto.
-![Detalle contacto xml](capturas/ContactoDetalleActivity.png)
-![Detalle contacto Compose](capturas/ContactoDetalleActivityCompose.png)
+<img src="capturas/ContactoDetalleActivity.png" alt="Detalle contacto xml" width="240" />
+<img src="capturas/ContactoDetalleActivityCompose.png" alt="Detalle contacto Compose" width="240" />
 
 ## Decisiones de diseño de esta practica.
 * Uso de mutableStateOF para refrescar la cabecera sin necesidad de re-crear vistas o duplicar codigo 
