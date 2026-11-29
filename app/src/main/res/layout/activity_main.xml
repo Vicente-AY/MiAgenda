@@ -69,7 +69,6 @@
             />
 
         <TextView
-            android:id="@+id/lastContactText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@string/last_contact_text"
@@ -91,6 +90,8 @@
         android:id="@+id/search_input"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:inputType="text"
+        android:autofillHints="name"
         android:hint="@string/search_hint"
         android:layout_margin="10dp"
         app:layout_constraintStart_toStartOf="parent"

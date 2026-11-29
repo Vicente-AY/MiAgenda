@@ -33,6 +33,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:inputType="textPersonName"
+        android:autofillHints="name"
         android:hint="@string/name_example"
         app:layout_constraintTop_toBottomOf="@+id/title"
         app:layout_constraintStart_toEndOf="@id/name"
@@ -53,6 +54,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:inputType="phone"
+        android:autofillHints="phone"
         android:digits="0123456789"
         android:hint="@string/phone_example"
         app:layout_constraintTop_toBottomOf="@+id/name_input"
@@ -71,6 +73,7 @@
     <EditText
         android:id="@+id/email_input"
         android:layout_width="0dp"
+        android:autofillHints="emailAddress"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toEndOf="@+id/email"
         app:layout_constraintTop_toBottomOf="@+id/phone_input"
@@ -80,7 +83,6 @@
     />
 
     <TextView
-        android:id="@+id/birthdate"
         android:layout_width="80dp"
         android:layout_height="wrap_content"
         app:layout_constraintStart_toStartOf="parent"
@@ -92,6 +94,7 @@
         android:id="@+id/birthdate_input"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:autofillHints="birthday"
         app:layout_constraintStart_toEndOf="@+id/email"
         app:layout_constraintTop_toBottomOf="@+id/email_input"
         app:layout_constraintEnd_toEndOf="parent"

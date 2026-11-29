@@ -3,8 +3,6 @@
     <!-- Strings de activity_main -->
     <string name="app_name">Mi Agenda</string>
 
-    <string name="contacts">Total Contactos: </string>
-
     <string name="last_contact_text">Último contacto: </string>
     <!-- Placeholder para ver como queda -->
     <string name="no_last_contact">Sin contactos</string>
@@ -13,7 +11,6 @@
     <string name="add_contact">Añadir Contacto</string>
     <string name="only_favourites">Solo favoritos</string>
     <string name="all_contacts">Todos los contactos</string>"
-    <string name="sort">Ordenar</string>
 
     <!-- Strings de botones del Menú contexual -->
     <string-array name="menu_items">
@@ -22,12 +19,10 @@
         <item>Eliminar Contacto</item>
     </string-array>
     <string name="delete_message_alert">¿Seguro que quieres Eliminar a </string>
-    <string name="btn_delete">Eliminar</string>">
-    <string name="no_email_alert">El Contacto no tiene Email</string>
-    <string name="accept">Aceptar</string>
+    <string name="btn_delete">Eliminar</string><![CDATA[">
 
 
-    <!-- Strings de activity_contacto_form -->
+    ]]><!-- Strings de activity_contacto_form -->
     <!-- Title-->
     <string name="add_contact_form_title">Añadir Contacto</string>
     <string name="edit_contact_form_title">Modificar Contacto</string>
@@ -54,7 +49,6 @@
 
     <!-- String de Toggle de favorito -->
     <string name="favourite">Favorito</string>
-    <string name="no_favourite">No favorito</string>
 
     <!-- Strings de botones de la activity_contacto_form-->
     <string name="btn_accept">Aceptar</string>
@@ -96,7 +90,6 @@
     <!-- categoria -->
     <string name="cagegory">Categoria:</string>
 
-    <string name="notes_example">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</string>
     <string name="is_favourite">Es contacto favorito</string>"
     <string name="not_favourite">El contacto no es favorito</string>"
 
