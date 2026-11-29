@@ -14,20 +14,27 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import androidx.core.net.toUri
 import androidx.core.content.edit
 import androidx.core.widget.doOnTextChanged
 import com.example.miagenda.R
+import com.example.miagenda.UI.theme.CabeceraAgenda
+import com.example.miagenda.UI.theme.MiAgendaTheme
 import com.example.miagenda.data.RepositoryProvider
 import com.example.miagenda.model.Contacto
+import com.example.miagenda.UI.compose.ContactosRoute
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var adapter: ContactoAdapter
+
+    private val totalContactosState = mutableStateOf(0);
+    private val contactosState = mutableStateOf<List<Contacto>>(emptyList());
+    private val isLoadingState = mutableStateOf(false);
 
     private val launcherForumlario = registerForActivityResult(ActivityResultContracts.StartActivityForResult()){
         resultado ->
@@ -71,6 +78,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         enableEdgeToEdge()
         setContentView(R.layout.activity_main)
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { v, insets ->
@@ -80,14 +88,38 @@ class MainActivity : AppCompatActivity() {
         }
         Log.d("MiAgenda", "MainActivity: onCreate")
 
-        val recycler = findViewById<RecyclerView>(R.id.recyclerContacts);
-        recycler.layoutManager = LinearLayoutManager(this);
+        val composeHeader = findViewById<ComposeView>(R.id.composeHeader);
 
-        adapter = crearAdapter();
+        composeHeader.setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnViewTreeLifecycleDestroyed);
+
+        composeHeader.setContent {
+            MiAgendaTheme{
+                CabeceraAgenda(
+                    totalContactosState.value
+                );
+            }
+        }
+
+        val composeContactosList = findViewById<ComposeView>(R.id.composeContactList);
+
+        composeContactosList.setContent{
+            MiAgendaTheme{
+                ContactosRoute(
+                    contactosState.value,
+                    isLoading = isLoadingState.value,
+                    onContactoClick = { contacto ->
+                        realizarLlamada(contacto)
+
+                    },
+                    onContactoLongClick = { contacto ->
+                        mostarMenuContextual(contacto)
+                    }
+                );
+            }
+
+        }
 
         refrescarLista();
-
-        recycler.adapter = adapter;
 
         val btnOpciones = findViewById<Button>(R.id.options);
         btnOpciones.setOnClickListener {
@@ -143,19 +175,7 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-    private fun crearAdapter(): ContactoAdapter{
-        return ContactoAdapter(
-            emptyList(),
-            { contacto ->
-                Log.d("MiAgenda", "Iniciando Llamada")
-                realizarLlamada(contacto);
 
-            },
-            {contacto ->
-                Log.d("MiAgenda", "MainActivity: Mostrar Menú Contextual")
-                mostarMenuContextual(contacto);
-            });
-    }
 
     private fun realizarLlamada(contacto: Contacto){
 
@@ -175,7 +195,9 @@ class MainActivity : AppCompatActivity() {
 
             progressBar.visibility = View.GONE;
             val total = lista.size
-            findViewById<TextView>(R.id.contacts_count).text = total.toString()
+            //findViewById<TextView>(R.id.contacts_count).text = total.toString()
+            totalContactosState.value = total;
+
         },
             {mensaje ->
                 progressBar.visibility = View.GONE;
@@ -193,61 +215,41 @@ class MainActivity : AppCompatActivity() {
         val soloFavoritos = findViewById<ToggleButton>(R.id.only_favourites);
         val busqueda = findViewById<EditText>(R.id.search_input).text.toString().trim();
 
-        val progressBar = findViewById<ProgressBar>(R.id.loading);
-        progressBar.visibility = View.VISIBLE;
 
-        var lista = emptyList<Contacto>();
+        isLoadingState.value = true;
 
-        if(busqueda.isEmpty()) {
+        val procesarResultado: (List<Contacto>) -> Unit = { lista ->
 
-            RepositoryProvider.get(this).obtenerTodos(
-                onOk = { listaCompleta ->
+            var listaFiltrada = lista;
 
-                    progressBar.visibility = View.GONE;
-                    lista = listaCompleta
+            if(soloFavoritos.isChecked){
+                listaFiltrada = lista.filter{it.favorite}
+            }
 
-                },
-                onError = { error ->
-                    progressBar.visibility = View.GONE;
-                    Log.e("MiAgenda", "Error al refrescar lista: $error")
-                    Toast.makeText(this, error, Toast.LENGTH_LONG).show()
-                }
-            );
+            if(sortMode == "Nombre"){
+                listaFiltrada = listaFiltrada.sortedBy { it.name.lowercase() }
+            }
+            if(sortMode == "Categoria"){
+                listaFiltrada = listaFiltrada.sortedBy{it.category}
+            }
 
+            isLoadingState.value = false;
+
+            contactosState.value = listaFiltrada;
+
+        }
+
+        val manejarError: (String) -> Unit = { error ->
+            isLoadingState.value = false;
+            Toast.makeText(this, error, Toast.LENGTH_LONG).show();
+        }
+
+        if(busqueda.isEmpty()){
+            RepositoryProvider.get(this).obtenerTodos(procesarResultado, manejarError);
         }
         else{
-
-            RepositoryProvider.get(this).buscar(
-                busqueda,
-                onOk = { listaCompleta ->
-
-                    progressBar.visibility = View.GONE;
-                    lista = listaCompleta;
-
-                },
-                onError = { error ->
-                    progressBar.visibility = View.GONE;
-                    Log.e("MiAgenda", "Error al refrescar lista: $error")
-                    Toast.makeText(this, error, Toast.LENGTH_LONG).show()
-                }
-            );
-
+            RepositoryProvider.get(this).buscar(busqueda, procesarResultado, manejarError);
         }
-
-        if(soloFavoritos.isChecked){
-
-            lista.filter { it.favorite }
-
-        }
-
-        if(sortMode == "Nombre"){
-            lista = lista.sortedBy { it.name.lowercase() }
-        }
-        else if(sortMode == "Categoria"){
-            lista = lista.sortedBy { it.category.lowercase() }
-        }
-
-        adapter.actualizar(lista);
 
     }
 
