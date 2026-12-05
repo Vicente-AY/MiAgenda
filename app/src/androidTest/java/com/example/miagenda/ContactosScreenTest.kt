@@ -47,6 +47,7 @@ class ContactosScreenTest{
         composeRule.onNodeWithText("Sin contactos").assertIsDisplayed()
 
     }
+
     @Test
     fun clickEnContacto_invocaCallback(){
 
