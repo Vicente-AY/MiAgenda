@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - name: Construirla imagen
-        run: docker build -t pmdm- build .
+        run: docker build -t pmdm-build .
       - name: Test, lint y APK
         run: |
           docker run --rm \
