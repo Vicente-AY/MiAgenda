@@ -71,7 +71,7 @@ jobs:
           path: apk
       - run: |
           gh release create "$GITHUB_REF_NAME" \
-            apk/*.apk -- generate-notes \
+            apk/*.apk --generate-notes \
             --repo "$GITHUB_REPOSITORY"
         env:
           GH_TOKEN: ${{ github.token }}      
