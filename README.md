@@ -1,19 +1,21 @@
-# MiAgenda 2.1 De Views a Jetpack Compose
+[![CI](https://github.com/Vicente-AY/MiAgenda/actions/workflows/ci.yml/badge.svg)](https://github.com/Vicente-AY/MiAgenda/actions/workflows/ci.yml)
+
+# MiAgenda 2.2 CI
 
 ## Capturas de pantalla.
-### Lista de contactos de Main Activity.
-<img src="capturas/MainActivity.png" alt="Lista de contactos xml" width="240" />
-<img src="capturas/MainActivityCompose.png" alt="Lista de contactos Compose" width="240" />
+<img src="capturas/captrurasCI/mergeTestFallo.png" alt="Merge fallo por test roto a proposito" width="240" />
+<img src="capturas/captrurasCI/mergeTestOK.png" alt="Merge OK por correción del test roto" width="240" />
 
-### Detalle contacto.
-<img src="capturas/ContactoDetalleActivity.png" alt="Detalle contacto xml" width="240" />
-<img src="capturas/ContactoDetalleActivityCompose.png" alt="Detalle contacto Compose" width="240" />
+<img src="capturas/captrurasCI/mainTestOK.png" alt="Main Branch ok tras merge con tests" width="240" />
+<img src="capturas/captrurasCI/pushDirectoMainFallo.png" alt="Fallo de main tras push directo tras añadirle la protección" width="240" />
 
-## Decisiones de diseño de esta practica.
-* Uso de mutableStateOF para refrescar la cabecera sin necesidad de re-crear vistas o duplicar codigo 
-onResume.
-* He usado combinedClickable para seguir pudiendo acceder a la vista de detalles del contacto 
-manteniendo la consistencia entre la anterior versión (xml) y esta (Jetpack Compose).
-* Los datos de la vista detalles se envuelven en un elemento Card scroleable verticalmente por si se 
-introduce una nota muy larga o por si, en el futuro se añadieran mas tipos de datos a los contactos.
+## Reproducción en local
+docker build -t pmdm-build .
+docker run --rm -v "$PWD":/app -w /app \
+  pmdm-build sh ./gradlew testDebugUnitTest \
+  lintDebug assembleDebug
+
+## Flujo de ramas y trabajo
+- Creo ramas independientes de main para cada cambio para luego realizar un merge con main dado que este está protegido a los push directos. El merge solo ocurre cuando pasan los checks de CI. Con versiones etiquetadas como "v*" activamos el job de release que genera la apk 
+
 
