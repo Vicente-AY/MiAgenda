@@ -67,8 +67,7 @@ class MainActivityIntegrationTest {
             .perform(click())
 
         composeRule.waitUntil(timeoutMillis = 5000){
-            //mal para corregir
-            composeRule.onAllNodesWithText(nombre).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText(nombre).fetchSemanticsNodes().isEmpty()
         }
 
         composeRule.onNodeWithText(nombre).assertDoesNotExist();
