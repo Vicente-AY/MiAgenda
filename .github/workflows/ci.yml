@@ -36,3 +36,7 @@ jobs:
               --console=plain --continue \
               testDebugUnitTest lintDebug \
               assembleDebug 
+
+      - name: Arreglar permisos
+        if: always()
+        run: sudo chown -R "$(id -u):$(id -g)" "$GITHUB_WORKSPACE" "$HOME/.gradle-ci"
