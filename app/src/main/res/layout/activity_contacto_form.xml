@@ -7,7 +7,7 @@
     android:layout_height="match_parent"
     tools:context=".UI.ContactoFormActivity"
     android:padding="16dp">
-afadfadfadsf
+
     <TextView
         android:id="@+id/title"
         android:layout_width="wrap_content"
