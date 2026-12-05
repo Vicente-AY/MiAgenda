@@ -22,7 +22,9 @@ jobs:
       - uses: actions/cache@v4
         with:
           path: ~/.gradle-ci
-          key: gradle-${{ hashFiles('**/*.gradle*') }}
+          key: gradle-${{ runner.os }}-${{ hashFiles('**/*.gradle*', '**/*gradle.kts') }}
+          restore-keys: |
+            gradle-${{ runner.os }}-
       - name: Construirla imagen
         run: docker build -t pmdm-build .
       - name: Test, lint y APK
