@@ -43,7 +43,7 @@ fun ContactoItem(contacto: Contacto, onClick: (Contacto) -> Unit, onLongClick: (
         .padding(16.dp)) {
 
         Box(
-            modifier
+            Modifier
                 .size(40.dp)
                 .clip(CircleShape)
                 .background(MaterialTheme.colorScheme.primary)
