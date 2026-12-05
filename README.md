@@ -3,11 +3,11 @@
 # MiAgenda 2.2 CI
 
 ## Capturas de pantalla.
-<img src="capturas/captrurasCI/mergeTestFallo.png" alt="Merge fallo por test roto a proposito" width="240" />
-<img src="capturas/captrurasCI/mergeTestOK.png" alt="Merge OK por correción del test roto" width="240" />
+<img src="capturas/capturasCi/mergeTestFallo.png" alt="Merge fallo por test roto a proposito" width="240" />
+<img src="capturas/capturasCi/mergeTestOK.png" alt="Merge OK por correción del test roto" width="240" />
 
-<img src="capturas/captrurasCI/mainTestOK.png" alt="Main Branch ok tras merge con tests" width="240" />
-<img src="capturas/captrurasCI/pushDirectoMainFallo.png" alt="Fallo de main tras push directo tras añadirle la protección" width="240" />
+<img src="capturas/capturasCi/mainTestOK.png" alt="Main Branch ok tras merge con tests" width="240" />
+<img src="capturas/capturasCi/pushDirectoMainFallo.png" alt="Fallo de main tras push directo tras añadirle la protección" width="240" />
 
 ## Reproducción en local
 docker build -t pmdm-build .
