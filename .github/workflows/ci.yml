@@ -12,14 +12,20 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v6
+      - uses: actions/cache@v4
+        with:
+          path: ~/.gradle-ci
+          key: gradle-${{ hashFiles('**/*.gradle*') }}
       - name: Construirla imagen
         run: docker build -t pmdm-build .
       - name: Test, lint y APK
         run: |
+          mkdir -p "$HOME/.gradle-ci"
           docker run --rm \
-            -v "$PWD":/app -w /app \
+             -v "$HOME/.gradle-ci":/root/.gradle \
+             -v "$PWD":/app -w /app \
             pmdm-build \
             sh ./gradlew --no-daemon \
               --console=plain --continue \
-              test DebugUnitTest lintDebug \
+              testDebugUnitTest lintDebug \
               assembleDebug 
